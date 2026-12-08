@@ -1,0 +1,18 @@
+{
+  "id": "flush-edges",
+  "name": "Flush Edges",
+  "description": "No gaps or rounded corners around web content and the compact mode sidebar.",
+  "homepage": "https://github.com/eightfivezero/flush-edges",
+  "author": "eightfivezero",
+  "version": "1.0.0",
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "readme": "https://raw.githubusercontent.com/eightfivezero/flush-edges/main/README.md",
+  "image": "https://raw.githubusercontent.com/eightfivezero/flush-edges/main/image.png",
+  "tags": ["chrome", "minimal"],
+  "fork": ["zen"],
+  "ai": "partial"
+}

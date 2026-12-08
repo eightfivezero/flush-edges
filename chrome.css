@@ -1,0 +1,47 @@
+/* Replaces these about:config tweaks, so leave both at their defaults:
+ *   zen.theme.border-radius = 0
+ *   zen.theme.content-element-separation = 0 */
+
+:root {
+  --zen-border-radius: 0px !important;
+  /* 0.1px is what Zen itself uses when the separation is set to 0 */
+  --zen-element-separation: 0.1px !important;
+}
+
+/* Web content: no rounded corners or shadow */
+:root:not([inDOMFullscreen="true"]):not([popup-window]) #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer:not(.zen-glance-overlay, .zen-glance-background) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Top toolbar keeps Zen's default inset, so the window buttons don't touch the edge */
+#zen-appcontent-navbar-wrapper #nav-bar {
+  --zen-element-separation: 8px !important;
+}
+
+/* Split view keeps a gap between panes, as Zen does with separation 0 */
+#tabbrowser-tabbox[zen-split-view="true"] {
+  --zen-element-separation: 8px !important;
+}
+
+/* Glance, same values Zen uses with separation 0 */
+.browserSidebarContainer.zen-glance-background {
+  --zen-native-inner-radius: 6px !important;
+  --zen-element-separation: 6px !important;
+}
+:is(.browserSidebarContainer.zen-glance-overlay, #zen-glance-detached) {
+  --zen-native-inner-radius: 0px !important;
+}
+
+#zen-loading-progress-bar {
+  top: 4px !important;
+}
+
+/* Compact mode sidebar: flush to the window edge, square corners */
+@media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+  :root[zen-compact-mode="true"]:not([customizing]):not([inDOMFullscreen="true"]):not([zen-compact-animating]) #navigator-toolbox {
+    --zen-compact-float: 0px !important;
+    /* Zen computes radius as (inner radius - fix), so this gives 0 */
+    --zen-compact-mode-no-padding-radius-fix: var(--zen-native-inner-radius) !important;
+  }
+}
